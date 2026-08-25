@@ -1,0 +1,43 @@
+name: Build Hsemar X Music IPA
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Unzip project
+        run: |
+          mkdir source
+          unzip HsemarXMusic-GitHub.zip -d source
+
+      - name: Build iPhone app
+        run: |
+          cd source
+          xcodebuild \
+            -project HsemarXMusic.xcodeproj \
+            -target HsemarXMusic \
+            -configuration Release \
+            -sdk iphoneos \
+            CONFIGURATION_BUILD_DIR="$PWD/build" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            clean build
+
+      - name: Create IPA
+        run: |
+          cd source
+          mkdir Payload
+          cp -R build/HsemarXMusic.app Payload/
+          ditto -c -k --sequesterRsrc --keepParent Payload HsemarXMusic.ipa
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: HsemarXMusic-IPA
+          path: source/HsemarXMusic.ipa
