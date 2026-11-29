@@ -1,0 +1,20 @@
+{
+  "name": "room-6-papercraft-horror",
+  "version": "1.0.0",
+  "description": "A 60-second papercraft horror film entirely in code",
+  "main": "index.html",
+  "scripts": {
+    "dev": "python3 -m http.server 8000",
+    "render": "node render.js",
+    "build-video": "ffmpeg -framerate 30 -i frames/frame_%06d.png -c:v libx264 -pix_fmt yuv420p -y output.mp4"
+  },
+  "keywords": [
+    "three.js",
+    "horror",
+    "papercraft",
+    "animation",
+    "code-generated"
+  ],
+  "author": "Claude Code",
+  "license": "MIT"
+}

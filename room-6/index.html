@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Room 6 - Papercraft Horror</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      background: #0a0e27;
+      font-family: 'Courier New', monospace;
+      color: #fff;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+    }
+    #info {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      font-size: 12px;
+      opacity: 0.7;
+      pointer-events: none;
+      z-index: 10;
+    }
+    #narrator {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      max-width: 400px;
+      font-size: 14px;
+      font-style: italic;
+      color: #ff6b6b;
+      text-shadow: 0 0 10px rgba(255, 107, 107, 0.5);
+      opacity: 0;
+      transition: opacity 0.3s;
+      pointer-events: none;
+    }
+    #narrator.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="info">
+    <div>ROOM 6</div>
+    <div>A Papercraft Horror Short</div>
+    <div id="frame-count">Frame: 0</div>
+  </div>
+  <div id="narrator"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="scene.js"></script>
+</body>
+</html>
